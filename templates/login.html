@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Login Page</h2>
+
+<form method="POST">
+    Username: <input type="text" name="username"><br><br>
+    Password: <input type="text" name="password"><br><br>
+    <button type="submit">Login</button>
+</form>
+
+<hr>
+
+<h3>Message</h3>
+<script>
+    let msg = new URLSearchParams(window.location.search).get("msg");
+    if(msg){
+        document.write(msg);
+    }
+</script>
+
+<script>
+for(let i=0;i<50;i++){
+    console.log("Login page script line " + i);
+}
+</script>
+
+</body>
+</html>

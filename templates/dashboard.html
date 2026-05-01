@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Welcome {{ user['username'] }}</h2>
+
+<p>Bio: {{ user['bio'] }}</p>
+
+<form action="/update" method="POST">
+    <input type="hidden" name="username" value="{{ user['username'] }}">
+    Update Bio: <input type="text" name="bio">
+    <button type="submit">Update</button>
+</form>
+
+<hr>
+
+<h3>Search</h3>
+<form action="/search" method="GET">
+    <input type="text" name="q">
+    <button>Search</button>
+</form>
+
+<hr>
+
+<a href="/logout">Logout</a>
+
+<script>
+    let bio = "{{ user['bio'] }}";
+    document.write("<p>Rendered Bio: " + bio + "</p>");
+</script>
+
+<script>
+for(let i=0;i<100;i++){
+    console.log("Dashboard line " + i);
+}
+</script>
+
+</body>
+</html>
